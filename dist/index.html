@@ -25,6 +25,30 @@ dialog{border:1px solid var(--line);border-radius:18px;max-width:440px;width:92%
 @media(max-width:1120px){.workspace{grid-template-columns:250px minmax(0,1fr);gap:16px}.metric{min-height:94px}.step{min-height:66px}}
 @media(max-width:760px){.shell{padding:0 12px 16px}.preview-banner{padding:6px 12px;font-size:10px}.topbar{padding:13px 0}.brandmark{font-size:15px}.logo{width:33px;height:33px;line-height:31px;font-size:31px;border-radius:10px}.journey{gap:7px;margin:15px 0 20px}.step{min-height:66px;padding:9px 10px;display:flex;gap:8px;align-items:center}.step-no{font-size:18px;margin:0;line-height:1}.step strong{font-size:12px;white-space:nowrap}.step small{font-size:10px;margin-top:2px}.step:nth-child(2){margin-top:4px}.step:nth-child(3){margin-top:8px}.workspace{grid-template-columns:1fr;gap:2px}.panel,.import-card{padding:15px;border-radius:13px}.sectiontitle{margin-bottom:11px}.sectiontitle h2{font-size:15px}.field-label{margin-top:11px;font-size:12px}.manual{height:84px;min-height:84px;margin:5px 0 8px;font-size:12px;line-height:1.5}.import-card #parse{min-height:38px;padding:8px 14px}.month-label{font-size:12px}.month-button{min-height:38px;padding:7px 11px}.file-entry{margin-top:10px;padding-top:10px}.file-entry summary{font-size:12px}.upload{min-height:58px;padding:8px;margin-top:8px}.desk{padding-top:5px}.overview>.sectiontitle{margin:0 0 10px}.summary{gap:8px}.metric{min-height:84px;padding:11px 13px;border-radius:12px}.metric span{font-size:11px}.metric strong{font-size:23px;margin:7px 0 0}.metric.primary strong{font-size:25px}.metric-caption{font-size:10px;line-height:1.3}.overview{margin-bottom:12px}.ledger{padding:14px 13px 0;min-height:180px}.ledger-title .btn{min-height:36px;padding:7px 11px;font-size:11px}.ledger .empty-state{padding:32px 0}.review-strip{padding:7px 10px;min-height:33px}.calculation-note{padding:9px 0}.desk-footer{font-size:10px}.mobile-table-hint{margin-top:9px;font-size:10px}th,td{padding-top:12px;padding-bottom:12px}.month-toolbar button{min-height:44px}#month-picker{bottom:10px;padding:10px 15px 12px;max-height:315px}.wheel-pair{margin:4px 0}.dialog-actions .btn{min-height:40px}}
 @media(max-width:370px){.step{padding:9px 7px;gap:5px}.step strong{font-size:11px}.step-no{font-size:16px}}
+
+.file-primary{margin-top:16px}.file-primary .upload{min-height:144px;gap:12px;padding:20px 15px;background:#f7f7f5;margin-top:0}.file-primary .upload-caption{font-size:12px;color:#666}.file-primary #file-trigger{background:#252525;color:#fff;border-color:#252525;width:100%;max-width:230px;min-height:44px;margin:0}.text-entry-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;margin:0 0 12px;border:1px solid #cececa;border-radius:14px;background:#fff;color:#333;font:inherit;font-size:13px;text-align:left;cursor:pointer}.text-entry-trigger:focus-visible{outline:2px solid #555;outline-offset:3px}.text-entry-trigger:hover{background:#f3f3f0}.text-entry-trigger .entry-arrow{font-size:20px;color:#777}.desk{container-type:inline-size;container-name:result-pane}.metric strong{white-space:normal;overflow-wrap:anywhere}.summary{align-items:stretch}.summary .metric{height:auto}#text-editor{width:min(430px,calc(100vw - 24px));max-height:75svh;overflow-y:auto;padding:22px}#text-editor .sectiontitle{margin-bottom:8px}#text-editor h2{margin:0;font-size:18px}#text-editor .manual{height:150px;min-height:120px;max-height:35svh;margin:10px 0 0}#text-editor .dialog-actions{margin-top:14px}#text-editor .dialog-actions .btn{flex:1;min-height:42px}#text-editor .status{margin-bottom:0}
+@container result-pane (max-width:640px){
+ .tablewrap{overflow:visible;margin-top:10px}
+ table{display:block;width:100%;min-width:0}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody{display:grid;gap:10px;width:100%}
+ tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;border:1px solid #deded9;border-radius:12px;padding:12px;background:#fafaf8}
+ tbody td{display:block;min-width:0;border:0;white-space:normal;padding:9px 0 3px;font-size:13px;overflow-wrap:anywhere}
+ tbody td:first-child{grid-column:1/-1;border-bottom:1px solid #deded9;padding:0 0 10px}
+ tbody td::before{content:attr(data-label);display:block;font-size:11px;color:#777;line-height:1.5;margin-bottom:2px}
+ tbody td:first-child::before{display:none}
+ .workday-cell{align-items:flex-start}
+ .delete-day{margin-left:auto;order:2;width:30px;height:30px;flex-basis:30px;min-width:30px}
+ .day-copy{flex:1;font-size:14px;font-weight:600}
+ .day-copy .weekday{font-size:11px;font-weight:400;display:inline-block;margin-right:8px;line-height:1.6}
+ .day-copy .weekday.warn{font-weight:600}
+ .time-edit{display:block;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:38px;padding:4px 0;font-size:14px;line-height:1.45}
+ tbody td b{font-size:15px;line-height:1.5}
+ tbody td:nth-child(4),tbody td:nth-child(5){border-top:1px dashed #deded9;margin-top:5px;padding-top:8px}
+ .mobile-table-hint{display:none}
+ .ledger-title{flex-wrap:wrap;gap:10px}
+}
+@media(max-width:760px){.file-primary{margin-top:13px}.file-primary .upload{min-height:126px;padding:18px 14px;gap:10px}.text-entry-trigger{padding:12px 15px;border-radius:13px;margin-bottom:10px}.metric strong{font-size:22px}.metric.primary strong{font-size:24px}#delta{font-size:16px}#text-editor{padding:18px}.ledger{min-height:170px}}
 </style></head><body>
 <div class="shell"><header class="topbar"><a class="brandmark" href="#" aria-label="北森工时核算"><span class="logo">b<span>·</span></span><span>北森工时核算</span></a></header>
 <main>
@@ -34,12 +58,12 @@ dialog{border:1px solid var(--line);border-radius:18px;max-width:440px;width:92%
 <a class="step" id="step3" href="#overview"><span class="step-no">03</span><div><strong>工时汇总</strong><small id="stage3"></small></div><span id="step-state3" class="hidden"></span></a>
 </nav>
 <div class="workspace"><aside id="import-panel">
-<section class="panel import-card"><div class="sectiontitle"><h2>导入记录</h2><button id="demo" class="text-btn">示例</button></div>
+<section class="panel import-card"><div class="sectiontitle"><h2>文件识别</h2><button id="demo" class="text-btn">示例</button></div>
 <span class="month-label" id="month-field-label">记录年月</span><input id="record-month" type="hidden"><button type="button" id="month-trigger" class="month-button" aria-haspopup="dialog" aria-labelledby="month-field-label month-value"><span id="month-value"></span><i aria-hidden="true">⌄</i></button>
-<div id="text-entry"><label for="manual" class="field-label">文字记录</label><textarea id="manual" class="manual" placeholder="2026-09-01 12:58&#10;2026-09-01 22:16"></textarea><button id="parse" class="btn">解析记录</button><p id="parse-message" class="status" role="status"></p></div>
-<details id="file-entry" class="file-entry"><summary>文件识别 <span>＋</span></summary><div id="drop" class="upload"><label class="btn secondary" for="files" tabindex="0" role="button" id="file-trigger">选择文件</label><input id="files" type="file" accept="image/*,video/*" multiple></div></details>
+
+<div id="file-entry" class="file-primary"><div id="drop" class="upload"><label class="btn" for="files" tabindex="0" role="button" id="file-trigger">选择文件</label><span class="upload-caption">截图 / 视频 · 可多选</span><input id="files" type="file" accept="image/*,video/*" multiple></div></div>
 <div id="working" class="hidden" role="status" aria-live="polite"><div class="progress"><i id="bar"></i></div><div id="status" class="status">识别中…</div></div><span id="source-label" class="status"></span>
-</section></aside>
+</section><button id="text-trigger" type="button" class="text-entry-trigger" aria-haspopup="dialog"><span>文字记录</span><span class="entry-arrow" aria-hidden="true">›</span></button></aside>
 <div class="desk"><section id="overview" class="overview" aria-label="工时汇总"><div class="sectiontitle"><h2>工时汇总</h2><span class="pill" id="result-mode">待导入</span></div><div class="summary">
 <div class="metric primary"><span>总工时 · 扣餐后</span><strong id="total">—</strong></div><div class="metric"><span>完整工作日</span><strong id="days">—</strong><div class="metric-caption" id="complete-caption"></div></div><div class="metric"><span>日均工时</span><strong id="avg">—</strong></div><div class="metric"><span>工时差额</span><strong id="delta">—</strong></div></div></section>
 <section class="panel ledger" id="ledger"><div class="sectiontitle ledger-title"><h2>打卡明细</h2><button id="add" class="btn secondary">新增工作日</button></div><div id="review-strip" class="review-strip"><span id="review-message"></span><button class="text-btn hidden" id="next-missing">补卡</button></div>
@@ -51,7 +75,7 @@ dialog{border:1px solid var(--line);border-radius:18px;max-width:440px;width:92%
 <dialog id="editor"><h2 id="edit-title">补卡</h2><label>打卡日期 <input id="edit-date" type="date"></label><div class="wheels"><label>小时<select id="hour" size="5" aria-label="小时"></select></label><label>分钟<select id="minute" size="5" aria-label="分钟"></select></label></div><p id="edit-error" role="alert"></p><div class="dialog-actions"><button class="btn" id="save-edit">保存</button><button class="btn secondary" id="cancel-edit">取消</button></div></dialog>
 <dialog id="add-editor"><h2>新增工作日</h2><form id="add-form"><label for="new-day">日期</label><input type="date" required id="new-day"><p id="add-error" role="alert"></p><div class="dialog-actions"><button class="btn" type="submit">添加</button><button class="btn secondary" type="button" id="cancel-add">取消</button></div></form></dialog>
 <canvas id="canvas" class="hidden"></canvas>
-<script>
+<dialog id="text-editor" aria-labelledby="text-title"><div id="text-entry"><div class="sectiontitle"><h2 id="text-title">文字记录</h2></div><label class="hidden" for="manual">文字记录</label><textarea id="manual" class="manual" autofocus placeholder="2026-09-01 12:58&#10;2026-09-01 22:16"></textarea><p id="parse-message" class="status" role="status"></p><div class="dialog-actions"><button id="parse" class="btn">解析记录</button><button id="text-cancel" class="btn secondary" type="button">取消</button></div></div></dialog><script>
 const $ = s => document.querySelector(s);
 
 const state = {
@@ -3190,5 +3214,29 @@ updateDesk();
   const demo=document.querySelector('#demo'),demoClick=demo.onclick;
   demo.onclick=()=>{demoClick();syncTrigger();};
   syncTrigger();
+})();
+</script><script>(() => {
+  const textDialog=document.querySelector('#text-editor');
+  document.querySelector('#text-trigger').onclick=()=>{
+    document.querySelector('#parse-message').textContent='';
+    textDialog.showModal();
+  };
+  document.querySelector('#text-cancel').onclick=()=>textDialog.close();
+  const parse=document.querySelector('#parse'),parseClick=parse.onclick;
+  parse.onclick=()=>{
+    const valid=parseText(document.querySelector('#manual').value).length>0;
+    parseClick();
+    if(valid){
+      textDialog.close();
+      document.querySelector('#ledger').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+  };
+  const originalDeskUpdate=updateDesk;
+  updateDesk=function(){
+    originalDeskUpdate();
+    const labels=[...document.querySelectorAll('#ledger thead th')].map(th=>th.textContent);
+    document.querySelectorAll('#tbody tr').forEach(row=>[...row.cells].forEach((cell,i)=>cell.dataset.label=labels[i]||''));
+  };
+  updateDesk();
 })();
 </script></body></html>
