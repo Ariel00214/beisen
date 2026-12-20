@@ -27,28 +27,51 @@ dialog{border:1px solid var(--line);border-radius:18px;max-width:440px;width:92%
 @media(max-width:370px){.step{padding:9px 7px;gap:5px}.step strong{font-size:11px}.step-no{font-size:16px}}
 
 .file-primary{margin-top:16px}.file-primary .upload{min-height:144px;gap:12px;padding:20px 15px;background:#f7f7f5;margin-top:0}.file-primary .upload-caption{font-size:12px;color:#666}.file-primary #file-trigger{background:#252525;color:#fff;border-color:#252525;width:100%;max-width:230px;min-height:44px;margin:0}.text-entry-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;margin:0 0 12px;border:1px solid #cececa;border-radius:14px;background:#fff;color:#333;font:inherit;font-size:13px;text-align:left;cursor:pointer}.text-entry-trigger:focus-visible{outline:2px solid #555;outline-offset:3px}.text-entry-trigger:hover{background:#f3f3f0}.text-entry-trigger .entry-arrow{font-size:20px;color:#777}.desk{container-type:inline-size;container-name:result-pane}.metric strong{white-space:normal;overflow-wrap:anywhere}.summary{align-items:stretch}.summary .metric{height:auto}#text-editor{width:min(430px,calc(100vw - 24px));max-height:75svh;overflow-y:auto;padding:22px}#text-editor .sectiontitle{margin-bottom:8px}#text-editor h2{margin:0;font-size:18px}#text-editor .manual{height:150px;min-height:120px;max-height:35svh;margin:10px 0 0}#text-editor .dialog-actions{margin-top:14px}#text-editor .dialog-actions .btn{flex:1;min-height:42px}#text-editor .status{margin-bottom:0}
-@container result-pane (max-width:640px){
- .tablewrap{overflow:visible;margin-top:10px}
- table{display:block;width:100%;min-width:0}
- thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- tbody{display:grid;gap:10px;width:100%}
- tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;border:1px solid #deded9;border-radius:12px;padding:12px;background:#fafaf8}
- tbody td{display:block;min-width:0;border:0;white-space:normal;padding:9px 0 3px;font-size:13px;overflow-wrap:anywhere}
- tbody td:first-child{grid-column:1/-1;border-bottom:1px solid #deded9;padding:0 0 10px}
- tbody td::before{content:attr(data-label);display:block;font-size:11px;color:#777;line-height:1.5;margin-bottom:2px}
- tbody td:first-child::before{display:none}
- .workday-cell{align-items:flex-start}
- .delete-day{margin-left:auto;order:2;width:30px;height:30px;flex-basis:30px;min-width:30px}
- .day-copy{flex:1;font-size:14px;font-weight:600}
- .day-copy .weekday{font-size:11px;font-weight:400;display:inline-block;margin-right:8px;line-height:1.6}
- .day-copy .weekday.warn{font-weight:600}
- .time-edit{display:block;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:38px;padding:4px 0;font-size:14px;line-height:1.45}
- tbody td b{font-size:15px;line-height:1.5}
- tbody td:nth-child(4),tbody td:nth-child(5){border-top:1px dashed #deded9;margin-top:5px;padding-top:8px}
- .mobile-table-hint{display:none}
- .ledger-title{flex-wrap:wrap;gap:10px}
-}
 @media(max-width:760px){.file-primary{margin-top:13px}.file-primary .upload{min-height:126px;padding:18px 14px;gap:10px}.text-entry-trigger{padding:12px 15px;border-radius:13px;margin-bottom:10px}.metric strong{font-size:22px}.metric.primary strong{font-size:24px}#delta{font-size:16px}#text-editor{padding:18px}.ledger{min-height:170px}}
+
+.tablewrap{overflow:visible;margin-top:10px}
+.tablewrap table{display:table;table-layout:fixed;width:100%;min-width:0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tablewrap thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none;overflow:visible;white-space:normal}
+.tablewrap tbody{display:table-row-group}
+.tablewrap tr{display:table-row;border:0;background:transparent;padding:0}
+.tablewrap th,.tablewrap td{display:table-cell;min-width:0;border:0;border-bottom:1px solid #deded9;padding:12px 7px;text-align:left;vertical-align:middle;white-space:normal;overflow-wrap:normal;font-size:13px}
+.tablewrap th{position:sticky;top:0;z-index:1;background:#fff;font-size:11px;line-height:1.45;color:#666;font-weight:500}
+.tablewrap th:first-child,.tablewrap td:first-child{width:24%;padding-left:0}
+.tablewrap th:nth-child(2),.tablewrap td:nth-child(2){width:17%}
+.tablewrap th:nth-child(3),.tablewrap td:nth-child(3){width:19%}
+.tablewrap th:nth-child(4),.tablewrap td:nth-child(4){width:20%}
+.tablewrap th:nth-child(5),.tablewrap td:nth-child(5){width:20%;padding-right:0}
+.tablewrap td::before{content:none!important;display:none!important}
+.tablewrap td b{font-size:13px;font-weight:650;line-height:1.5}
+.tablewrap tr:last-child td{border-bottom:0}
+.tablewrap .time-edit{display:inline-block;max-width:100%;padding:5px 0;min-height:36px;white-space:normal;font-size:13px;line-height:1.45;text-align:left}
+.tablewrap .day-copy{min-width:0;flex:1;font-size:13px;font-weight:500;line-height:1.5}
+.tablewrap .weekday{font-size:10px;font-weight:400;margin:1px 0 0;line-height:1.45}
+.tablewrap .row-status.routine{display:none}
+.tablewrap .row-status.warn{font-weight:600;color:#333}
+.tablewrap .workday-cell{display:flex;gap:6px;align-items:center}
+.tablewrap .delete-day{order:0;flex:0 0 22px;width:22px;min-width:22px;height:26px;line-height:22px;margin:0;padding:0;border:1px solid #ddd;border-radius:6px}
+.date-short{display:none}.date-full{display:block}
+.punch-date{display:block;color:#777;font-size:10px;line-height:1.3}
+.punch-time{display:block}
+.mobile-table-hint{display:none!important}
+@media(max-width:760px){
+ .ledger{padding:14px 10px 0}
+ .ledger-title{padding:0 3px}
+ .tablewrap th,.tablewrap td{padding:9px 3px;font-size:11px;line-height:1.4}
+ .tablewrap th{font-size:10px;padding-top:10px;padding-bottom:10px}
+ .tablewrap td b{font-size:11px;font-weight:700;white-space:normal}
+ .tablewrap .time-edit{min-height:36px;font-size:12px;padding:4px 0}
+ .tablewrap .workday-cell{gap:4px;align-items:center}
+ .tablewrap .delete-day{flex-basis:16px;width:16px;min-width:16px;height:24px;border:0;background:transparent;font-size:12px}
+ .tablewrap .day-copy{font-size:12px;line-height:1.45}
+ .tablewrap .weekday{font-size:9px;line-height:1.35;margin-top:1px}
+ .date-full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .date-short{display:block;font-size:12px}
+ .punch-date{font-size:9px;line-height:1.3}
+ .tablewrap th:first-child,.tablewrap td:first-child{width:24%}
+ .tablewrap td:nth-child(4),.tablewrap td:nth-child(5){font-size:10px}
+}
 </style></head><body>
 <div class="shell"><header class="topbar"><a class="brandmark" href="#" aria-label="北森工时核算"><span class="logo">b<span>·</span></span><span>北森工时核算</span></a></header>
 <main>
@@ -68,7 +91,7 @@ dialog{border:1px solid var(--line);border-radius:18px;max-width:440px;width:92%
 <div class="metric primary"><span>总工时 · 扣餐后</span><strong id="total">—</strong></div><div class="metric"><span>完整工作日</span><strong id="days">—</strong><div class="metric-caption" id="complete-caption"></div></div><div class="metric"><span>日均工时</span><strong id="avg">—</strong></div><div class="metric"><span>工时差额</span><strong id="delta">—</strong></div></div></section>
 <section class="panel ledger" id="ledger"><div class="sectiontitle ledger-title"><h2>打卡明细</h2><button id="add" class="btn secondary">新增工作日</button></div><div id="review-strip" class="review-strip"><span id="review-message"></span><button class="text-btn hidden" id="next-missing">补卡</button></div>
 <div id="empty-state" class="empty-state">暂无记录</div>
-<div id="results" class="hidden"><p class="mobile-table-hint">左右滑动 →</p><div class="tablewrap" tabindex="0" role="region" aria-label="打卡明细，可左右滑动"><table><thead><tr><th>工作日 / 状态</th><th>上班</th><th>下班</th><th>原始工时</th><th>扣餐后</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+<div id="results" class="hidden"><div class="tablewrap" tabindex="0" role="region" aria-label="工作日明细表"><table><thead><tr><th>工作日</th><th>上班</th><th>下班</th><th>原始工时</th><th>扣餐后</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
 <details class="calculation-note"><summary>核算规则 <span>＋</span></summary><p>首末打卡 · 12点前归前日 · 扣餐1h · 标准8h/日</p><div id="checks" class="checks hidden"><div><b>完整性</b><span id="c1">—</span></div><div><b>跨天</b><span id="c2">—</span></div><div><b>去重</b><span id="c3">—</span></div></div></details></section>
 <div class="desk-footer"><span>刷新后记录清除</span><button id="clear" class="text-btn">清空记录</button></div>
 </div></div></main></div>
@@ -3236,6 +3259,42 @@ updateDesk();
     originalDeskUpdate();
     const labels=[...document.querySelectorAll('#ledger thead th')].map(th=>th.textContent);
     document.querySelectorAll('#tbody tr').forEach(row=>[...row.cells].forEach((cell,i)=>cell.dataset.label=labels[i]||''));
+  };
+  updateDesk();
+})();
+</script><script>(() => {
+  const refresh=updateDesk;
+  updateDesk=function(){
+    refresh();
+    document.querySelectorAll('#tbody tr').forEach(tr=>{
+      const day=tr.querySelector('[data-delete-day]')?.dataset.deleteDay;
+      const copy=tr.querySelector('.day-copy');
+      if(!day||!copy||copy.querySelector('.date-full'))return;
+      const dateNode=[...copy.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.includes(day));
+      if(dateNode){
+        const full=document.createElement('span'),short=document.createElement('span');
+        full.className='date-full';full.textContent=day;
+        short.className='date-short';short.textContent=day.slice(5);short.setAttribute('aria-hidden','true');
+        dateNode.replaceWith(full,short);copy.title=day;
+      }
+      const status=copy.querySelectorAll('.weekday')[1];
+      if(status){
+        status.classList.add('row-status');
+        status.title=status.textContent.trim();
+        if(status.textContent.includes('自动匹配'))status.classList.add('routine');
+        else status.textContent=status.textContent.replace(/[，,]请核对/g,'').trim();
+      }
+      tr.querySelectorAll('.time-edit').forEach(button=>{
+        const original=button.textContent.trim(),m=original.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})$/);
+        if(!m)return;
+        const next=new Date(day+'T12:00');next.setDate(next.getDate()+1);
+        const date=document.createElement('span'),time=document.createElement('span');
+        date.className='punch-date';date.textContent=m[1]===fmtDate(next)?'次日':m[1].slice(5);
+        time.className='punch-time';time.textContent=m[2];
+        button.title=original;button.setAttribute('aria-label',original);
+        button.replaceChildren(date,time);
+      });
+    });
   };
   updateDesk();
 })();

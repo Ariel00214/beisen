@@ -29,7 +29,7 @@ for (const [name, source] of Object.entries(assets)) {
 const html = await readFile(join(output, 'index.html'), 'utf8');
 if (!html.includes('loadOcrScript')) throw new Error('Expected nonblocking OCR loader');
 await writeFile(join(output, 'build-info.json'), JSON.stringify({
-  ui: 'file-first-v4',
+  ui: 'plain-table-v5',
   commit: process.env.GITHUB_SHA || process.env.RELEASE_COMMIT || null,
   htmlSha256: createHash('sha256').update(html).digest('hex'),
   ocrFiles: Object.keys(assets).length
