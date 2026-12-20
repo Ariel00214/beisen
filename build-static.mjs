@@ -1,4 +1,5 @@
-import { cp, mkdir, readFile, rm, stat } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
@@ -27,4 +28,10 @@ for (const [name, source] of Object.entries(assets)) {
 }
 const html = await readFile(join(output, 'index.html'), 'utf8');
 if (!html.includes('loadOcrScript')) throw new Error('Expected nonblocking OCR loader');
+await writeFile(join(output, 'build-info.json'), JSON.stringify({
+  ui: 'phone-wheel-v3',
+  commit: process.env.GITHUB_SHA || process.env.RELEASE_COMMIT || null,
+  htmlSha256: createHash('sha256').update(html).digest('hex'),
+  ocrFiles: Object.keys(assets).length
+}, null, 2));
 console.log('Static site ready: static-site/ (homepage, OCR worker, WASM, Chinese and English data)');
